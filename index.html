@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Avengers Chat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+@keyframes glow {
+  0%,100% { box-shadow: 0 0 20px rgba(79,70,229,.3); }
+  50% { box-shadow: 0 0 40px rgba(79,70,229,.6); }
+}
+.animate-glow{ animation: glow 4s ease-in-out infinite }
+
+@keyframes blink {0%,100%{opacity:.3}50%{opacity:1}}
+.typing span{animation:blink 1.4s infinite both}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+
+.chat-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;cursor:pointer;transition:.3s}
+.chat-item:hover{background:#1f2937;transform:scale(1.03)}
+.msg-bubble{padding:10px 16px;border-radius:18px;max-width:60%}
+
+.avatar{
+  width:40px;
+  height:40px;
+  object-fit:cover;
+  border-radius:9999px;
+}
+</style>
+</head>
+
+<body class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 flex items-center justify-center min-h-screen text-white">
+
+<div class="w-full max-w-6xl h-[90vh] rounded-2xl shadow-2xl flex overflow-hidden animate-glow bg-gray-800/90 backdrop-blur-lg">
+
+<!-- SIDEBAR -->
+<div class="w-1/3 bg-gray-900/80 p-5 overflow-y-auto">
+  <h2 class="text-xl font-bold mb-5 text-indigo-400">Instagram(Chats)</h2>
+
+  <div class="space-y-4">
+
+    <div class="chat-item bg-gray-800">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.lT7wE_IeJFCyaEYdQ-mu4gHaNF?pid=ImgDet&w=184&h=324&c=7&dpr=1.3&o=7&rm=3" class="avatar">
+      <div>
+        <p class="font-semibold">Loki</p>
+        <p class="text-xs text-gray-400">Planning the next move…</p>
+      </div>
+      <span class="ml-auto bg-indigo-600 px-2 py-0.5 rounded-full text-xs">3</span>
+    </div>
+
+    <div class="chat-item">
+      <img src="https://th.bing.com/th/id/OIP.CilR3dGjG3n--fpSEI2aFQHaEK?w=321&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" class="avatar">
+      <div>
+        <p class="font-semibold">Captain America</p>
+        <p class="text-xs text-gray-400">We stand together.</p>
+      </div>
+      <span class="ml-auto text-xs text-gray-400">11:45</span>
+    </div>
+
+    <div class="chat-item">
+      <img src="https://sm.ign.com/ign_mear/news/c/chris-hems/chris-hemsworth-ready-to-close-the-book-on-thor_gn5g.jpg" class="avatar">
+      <div>
+        <p class="font-semibold">Thor</p>
+        <p class="text-xs text-gray-400">Bring me Thanos ⚡</p>
+      </div>
+      <span class="ml-auto text-xs text-gray-400">10:20</span>
+    </div>
+
+    <div class="chat-item">
+      <img src="https://th.bing.com/th/id/OIP.xi68G3w2PYEvk1TlC_ao8QHaDt?w=323&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" class="avatar">
+      <div>
+        <p class="font-semibold">Hulk</p>
+        <p class="text-xs text-gray-400">HULK ready.</p>
+      </div>
+      <span class="ml-auto text-xs text-gray-400">Yesterday</span>
+    </div>
+
+    <div class="chat-item">
+      <img src="https://wallpapers.com/images/file/spider-man-pictures-c8myagyp1llu5yeu.jpg" class="avatar">
+      <div>
+        <p class="font-semibold">Spider-Man</p>
+        <p class="text-xs text-gray-400">With great power 🕷️</p>
+      </div>
+      <span class="ml-auto text-xs text-gray-400">Yesterday</span>
+    </div>
+
+    <!-- NEW GROUP CHAT -->
+    <div class="chat-item">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.uhCHtmbfaCsBFSNkbdw2dQHaHa?pid=ImgDet&w=184&h=184&c=7&dpr=1.3&o=7&rm=3" class="avatar">
+      <div>
+        <p class="font-semibold text-red-400">Avengers: Doomsday</p>
+        <p class="text-xs text-gray-400">All heroes assemble 🚨</p>
+      </div>
+      <span class="ml-auto bg-red-600 px-2 py-0.5 rounded-full text-xs">9</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- CHAT -->
+<div class="flex-1 flex flex-col">
+
+<div class="flex items-center justify-between p-5 bg-gray-900/80">
+  <div class="flex items-center gap-3">
+    <img src="https://i.ytimg.com/vi/OOul2KhkLcg/oardefault.jpg?sqp=-oaymwEYCNAFENAFSFqQAgHyq4qpAwcIARUAAIhC&rs=AOn4CLDp0Txig8L_MEvlQxyGqBhx9B2eqw" class="avatar">
+    <div>
+      <p class="font-semibold">Iron Man</p>
+      <p class="text-xs text-green-400">Online</p>
+    </div>
+  </div>
+  <div class="flex gap-4 text-gray-400">
+    <i class="fa-solid fa-phone"></i>
+    <i class="fa-solid fa-video"></i>
+    <i class="fa-solid fa-ellipsis"></i>
+  </div>
+</div>
+
+<!-- MESSAGES -->
+<div class="flex-1 p-6 space-y-4 overflow-y-auto">
+
+  <div class="flex">
+    <div class="msg-bubble bg-indigo-600">Thanos is collecting the Infinity Stones… this is bad.</div>
+  </div>
+
+  <div class="flex justify-end">
+    <div class="msg-bubble bg-gray-700">How many does he have now?</div>
+  </div>
+
+  <div class="flex">
+    <div class="msg-bubble bg-indigo-600">Power, Space, Reality… and now he’s heading to Knowhere.</div>
+  </div>
+
+  <div class="flex justify-end">
+    <div class="msg-bubble bg-gray-700">Then we split up. One team goes to Titan, the other to Wakanda.</div>
+  </div>
+
+  <div class="flex">
+    <div class="msg-bubble bg-indigo-600">Doctor Strange saw 14,000,605 futures… only one where we win.</div>
+  </div>
+
+  <div class="typing flex items-center space-x-1 text-gray-400">
+    <span>•</span><span>•</span><span>•</span>
+  </div>
+
+</div>
+
+<!-- INPUT -->
+<div class="p-5 bg-gray-900/80 flex items-center gap-3">
+  <i class="fa-regular fa-face-smile text-xl text-gray-400"></i>
+  <i class="fa-solid fa-paperclip text-xl text-gray-400"></i>
+
+  <input type="text" placeholder="Type a message..."
+    class="flex-1 bg-gray-800 rounded-full px-5 py-2 outline-none">
+
+  <button class="bg-indigo-600 px-5 py-2 rounded-full hover:scale-105 transition">
+    <i class="fa-solid fa-paper-plane"></i>
+  </button>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>
